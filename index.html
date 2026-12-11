@@ -121,7 +121,16 @@ h1{font-size:clamp(40px,5.6vw,60px);font-weight:700;letter-spacing:-.03em;line-h
 .pc p{color:var(--mute);font-size:15px;flex:1}
 .pc .tg{display:flex;flex-wrap:wrap;gap:6px}.pc .tg span{font:400 12px var(--m);background:var(--soft);color:var(--pri);padding:3px 9px;border-radius:6px}
 .pc .hl{font-size:13px;font-weight:600;color:var(--pri)}
-.pc .lk{align-self:flex-start;margin-top:4px;font-weight:600;font-size:14px;color:var(--pri);border-bottom:1px solid currentColor}
+.pc .lk{align-self:flex-start;margin-top:4px;font-weight:600;font-size:14px;color:var(--pri);border:0;border-bottom:1px solid currentColor;background:none;padding:0;cursor:pointer;font-family:inherit}
+dialog#gal{width:min(1100px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink)}
+dialog#gal::backdrop{background:rgb(0 0 0/.7)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.gh b{font-size:16px}.gh span{font:400 13px var(--m);color:var(--mute)}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gtrack::-webkit-scrollbar{display:none}
+.gtrack figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.gtrack img{max-width:100%;max-height:68vh;border-radius:10px;border:1px solid var(--line);background:#fff}
+.gtrack figcaption{color:var(--mute);font-size:14px}
+.gf{display:flex;justify-content:center;gap:10px;padding:0 18px 16px}
 @media(max-width:760px){.pj{grid-template-columns:1fr}}
 </style>
 <section class="wrap" id="work">
@@ -185,6 +194,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   <button class="btn s" id="copy" data-k="copy">Copy email</button>
   <span id="toast" data-k="copied">copied ✓</span>
 </section>
+<dialog id="gal" aria-label="Screenshots"><div class="gh"><div><b data-k="galT">Hospital Management System</b> <span id="gcount"></span></div><button class="ic" id="gclose" aria-label="Close">✕</button></div><div class="gtrack" id="gtrack"></div><div class="gf"><button class="ic" id="gprev" aria-label="Previous">‹</button><button class="ic" id="gnext" aria-label="Next">›</button></div></dialog>
 <footer class="wrap"><span data-k="foot">© 2026 Bayan Almukhlfi</span><span class="mono" data-k="built">built with care · riyadh</span></footer>
 
 <script>
@@ -194,7 +204,7 @@ en:{skills:['Python','PyTorch','Hugging Face Transformers','scikit-learn','panda
 proj:[['01','Arabthon Hackathon · 2026','Sawab — AI Arabic spelling tutor','A hybrid system that fine-tunes CAMeLBERT to classify Arabic spelling errors (hamza and taa marbuta), corrects them with rule-based modules, and explains the rule behind each mistake.',['Python','CAMeLBERT','Hugging Face','PyTorch','Arabic NLP'],'Top project at Arabthon','https://github.com/bayanalmukhlfi/bayanalmukhlfi.github.io/tree/main/projects/sawab','View code'],
 ['02','Replit × Tuwaiq Club · 2026','GenoIQ — AI agent for sequencing QC','Turns FastQC reports into clear, actionable insights: rule-based checks on all nine modules, assay-aware flags, an advisory AI diagnosis and a suggested fastp cleanup command. Tested on 14 public sequencing files from NCBI.',['AI Agents','Bioinformatics','Data Visualization'],'','https://claude.ai/artifact/VYhidPVb3wX1ujwFzGPeS9','Live demo'],
 ['03','SUNA Hackathon · 2026','NexLeaders — smart city game','A 3D educational game inspired by Saudi Vision 2030. Players lead a smart city and balance air quality, water, budget, jobs and traffic, guided by Nexa, an in-game AI advisor that reads the city’s indicators.',['Unity','Game Design','3D','Gamification'],'','',''],
-['04','Advanced Programming · 2025','Hospital Management System','A JavaFX desktop app for booking hospital appointments with three roles (patient, doctor, admin), built on an Oracle SQL database with an MVC structure and 13 controllers.',['Java','JavaFX','Oracle SQL','MVC'],'','','']],
+['04','Advanced Programming · 2025','Hospital Management System','A JavaFX desktop app for booking hospital appointments with three roles (patient, doctor, admin), built on an Oracle SQL database with an MVC structure and 13 controllers.',['Java','JavaFX','Oracle SQL','MVC'],'','#gallery','Screenshots']],
 exp:[['Public Relations & Quality Committee Member','Tuwaiq Club | PNU','Sep 2026 – Present',1,'Supporting club events, communications and member engagement.'],
 ['Quality Member','Ajyalna Alwaidah','Jul 2026 – Present',1,'Helping maintain quality standards across the team’s work.'],
 ['External Relations Member','Google Developer Group on Campus – PNU','Aug 2025 – Present',1,'Building relationships with participants and partners, and supporting technical events.'],
@@ -202,6 +212,7 @@ exp:[['Public Relations & Quality Committee Member','Tuwaiq Club | PNU','Sep 202
 ['Events Committee Member','Robotics and Innovation Club','Aug 2024 – Aug 2026',0,'Organized events and coordinated activities. Earned the Active Member Certificate.'],
 ['Public Relations Member','Elixir Hub','Oct 2024 – Jul 2026',0,'Promoted activities and community engagement. Earned Outstanding Member Recognition.']],
 now:'current',
+gal:[['patient-dashboard','Patient dashboard'],['book-appointment','Booking an appointment'],['my-appointments','My appointments'],['visit-history','Visit history and doctor notes'],['doctor-dashboard','Doctor dashboard'],['manage-appointments','Doctor: managing appointment requests'],['add-visit-notes','Doctor: adding visit notes'],['admin-dashboard','Admin dashboard'],['manage-users','Admin: managing users'],['system-scheduling','Admin: system-wide scheduling']],
 cls:'Bayan',obj:'bayan',cm:'# a little about me',
 prof:[['role','"Computer Science Student"'],['university','("Princess Nourah bint "\n"Abdulrahman University")'],['based','"Riyadh, Saudi Arabia"'],['focus','["AI", "NLP", "UI/UX", "Testing"]'],['graduating','2027'],['status','"open to internships"',1]],
 m:{about:'about',projects:'projects',experience:'experience',education:'education',contact:'contact'},
@@ -210,7 +221,7 @@ ar:{skills:['Python','PyTorch','Hugging Face Transformers','scikit-learn','panda
 proj:[['01','هاكاثون عربثون · 2026','صواب — مساعد ذكي لتعليم الإملاء العربي','نظام هجين يدرّب نموذج CAMeLBERT على تصنيف الأخطاء الإملائية العربية (الهمزة والتاء المربوطة)، ويصححها بوحدات قواعد، ويشرح القاعدة وراء كل خطأ.',['Python','CAMeLBERT','Hugging Face','PyTorch','Arabic NLP'],'من أفضل مشاريع عربثون','https://github.com/bayanalmukhlfi/bayanalmukhlfi.github.io/tree/main/projects/sawab','شاهد الكود'],
 ['02','ريبلت × نادي طويق · 2026','GenoIQ — وكيل ذكي لفحص جودة بيانات الجينوم','يحوّل تقارير FastQC إلى نتائج واضحة وقابلة للتنفيذ: فحص بالقواعد لجميع الوحدات التسع، وتنبيهات تراعي نوع التحليل، وتشخيص استرشادي بالذكاء الاصطناعي، واقتراح أمر fastp للتنظيف. مُختبر على 14 ملفاً عاماً من NCBI.',['AI Agents','Bioinformatics','Data Visualization'],'','https://claude.ai/artifact/VYhidPVb3wX1ujwFzGPeS9','جرّبه مباشرة'],
 ['03','هاكاثون صنّاع · 2026','NexLeaders — لعبة قيادة مدينة ذكية','لعبة تعليمية ثلاثية الأبعاد مستوحاة من رؤية 2030. يقود اللاعب مدينة ذكية ويوازن بين جودة الهواء والمياه والميزانية والتوظيف والزحام، بمساعدة Nexa، مساعد ذكي داخل اللعبة يحلل مؤشرات المدينة.',['Unity','Game Design','3D','Gamification'],'','',''],
-['04','البرمجة المتقدمة · 2025','نظام إدارة المستشفى','تطبيق سطح مكتب بـ JavaFX لحجز مواعيد المستشفى بثلاث صلاحيات (مريض، طبيب، مدير)، مبني على قاعدة بيانات Oracle SQL بنمط MVC و13 وحدة تحكم.',['Java','JavaFX','Oracle SQL','MVC'],'','','']],
+['04','البرمجة المتقدمة · 2025','نظام إدارة المستشفى','تطبيق سطح مكتب بـ JavaFX لحجز مواعيد المستشفى بثلاث صلاحيات (مريض، طبيب، مدير)، مبني على قاعدة بيانات Oracle SQL بنمط MVC و13 وحدة تحكم.',['Java','JavaFX','Oracle SQL','MVC'],'','#gallery','صور الواجهات']],
 exp:[['عضوة لجنة العلاقات العامة والجودة','نادي طويق | جامعة الأميرة نورة بنت عبدالرحمن','سبتمبر 2026 – الآن',1,'دعم فعاليات النادي والتواصل وتفاعل الأعضاء.'],
 ['عضوة الجودة','أجيالنا الواعدة','يوليو 2026 – الآن',1,'المساهمة في الحفاظ على معايير الجودة في أعمال الفريق.'],
 ['عضوة العلاقات الخارجية','مجتمع مطوري قوقل – جامعة الأميرة نورة بنت عبدالرحمن','أغسطس 2025 – الآن',1,'بناء العلاقات مع المشاركين والشركاء ودعم الفعاليات التقنية.'],
@@ -218,11 +229,12 @@ exp:[['عضوة لجنة العلاقات العامة والجودة','نادي
 ['عضوة لجنة الفعاليات','نادي الروبوتات والابتكار','أغسطس 2024 – أغسطس 2026',0,'تنظيم الفعاليات وتنسيق الأنشطة، والحصول على شهادة العضو الفعّال.'],
 ['عضوة العلاقات العامة','Elixir Hub','أكتوبر 2024 – يوليو 2026',0,'الترويج للأنشطة وتعزيز التفاعل المجتمعي، والحصول على تكريم العضو المتميز.']],
 now:'حالياً',
+gal:[['patient-dashboard','لوحة المريض'],['book-appointment','حجز موعد'],['my-appointments','مواعيدي'],['visit-history','سجل الزيارات وملاحظات الطبيب'],['doctor-dashboard','لوحة الطبيب'],['manage-appointments','الطبيب: إدارة طلبات المواعيد'],['add-visit-notes','الطبيب: إضافة ملاحظات الزيارة'],['admin-dashboard','لوحة المدير'],['manage-users','المدير: إدارة المستخدمين'],['system-scheduling','المدير: جدولة النظام كاملاً']],
 cls:'بيان',obj:'بيان',cm:'# نبذة سريعة عني',
 prof:[['التخصص','"علوم الحاسب"'],['الجامعة','"جامعة الأميرة نورة بنت عبدالرحمن"'],['المدينة','"الرياض"'],['الاهتمامات','["AI", "NLP", "UI/UX", "اختبار"]'],['التخرج','2027'],['الحالة','"متاحة للتدريب"',1]],
 m:{about:'نبذة',projects:'المشاريع',experience:'الخبرات',education:'التعليم',contact:'تواصل'},
 certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['برنامج معالجة اللغات الطبيعية','نادي طويق · 2026'],['برنامج النماذج اللغوية الكبيرة','نادي طويق · 2026'],['معسكر صنّاع – صناعة الألعاب','صنّاع · 2026'],['معسكر مدارك','مصرف الإنماء · 2026'],['أساسيات الأمن السيبراني','مسك المهارات · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['الذكاء الاصطناعي في خدمة المجتمع','وزارة الاتصالات · 2025'],['مبادئ الذكاء الاصطناعي (سماي)','سدايا · 2025']],
-t:{logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
+t:{galT:'نظام إدارة المستشفى',logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
 vWork:'شاهد المشاريع',cMe:'تواصل معي',h2a:'نبذة عني',
 story:'طالبة علوم حاسب في السنة الأخيرة بجامعة الأميرة نورة بنت عبدالرحمن. بنيت مساعداً ذكياً يصحّح الإملاء العربي، ووكيلاً ذكياً يفحص جودة بيانات التسلسل الجيني، ولعبة مدينة ذكية بـ Unity، ونظاماً متكاملاً لإدارة المستشفى بـ Java. وخارج القاعة، أنا عضوة فاعلة في مجتمعات طلابية مثل نادي طويق ومجتمع مطوري قوقل، أساهم فيها بالفعاليات والشراكات والجودة.',
 tool:'المهارات التقنية',h2p:'مشاريع مختارة',h2e:'الخبرات',h2c:'التعليم والشهادات',deg:'بكالوريوس علوم الحاسب',uni:'جامعة الأميرة نورة بنت عبدالرحمن',grad:'التخرج المتوقع 2027',
@@ -240,14 +252,26 @@ function render(l){
   const val=v=>/^\d+$/.test(v)?`<span class="n">${v}</span>`:esc(v).replace(/&quot;[^&]*?&quot;/g,m=>`<span class="s1">${m}</span>`);
   $('#prof').innerHTML=`<span class="c">${esc(d.cm)}</span>\n<span class="k">class</span> <bdi class="cn">${esc(d.cls)}</bdi>:\n`+d.prof.map(([k,v,live])=>`    <bdi class="at">${esc(k)}</bdi>${' '.repeat(Math.max(1,w-k.length+1))}= ${v.split('\n').map((p,i)=>i?'\n'+' '.repeat(4+Math.max(w,k.length)+4)+`<bdi>${val(p)}</bdi>`:`<bdi>${val(p)}</bdi>`).join('')}${live?'<span class="live"></span>':''}`).join('\n')+`\n\n<span class="c">&gt;&gt;&gt;</span> <span class="cur"></span>`;
   document.querySelectorAll('.tag[data-m]').forEach(t=>t.innerHTML=`&gt;&gt;&gt; <bdi class="o">${esc(d.obj)}</bdi>.<bdi class="f">${esc(d.m[t.dataset.m])}</bdi>()`);
+  $('#gtrack').innerHTML=d.gal.map(([f,c])=>`<figure><img src="projects/hospital/screens/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
   $('#skills').innerHTML=d.skills.map(s=>`<span>${esc(s)}</span>`).join('');
-  $('#projects').innerHTML=d.proj.map(([n,dt,t,x,tg,hl,url,ul])=>`<article class="pc"><div class="hd"><b>${n}</b><span>${esc(dt)}</span></div><h3>${esc(t)}</h3>${hl?`<span class="hl">★ ${esc(hl)}</span>`:''}<p>${esc(x)}</p><div class="tg">${tg.map(g=>`<span>${esc(g)}</span>`).join('')}</div>${url?`<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${esc(ul)} ↗</a>`:''}</article>`).join('');
+  $('#projects').innerHTML=d.proj.map(([n,dt,t,x,tg,hl,url,ul])=>`<article class="pc"><div class="hd"><b>${n}</b><span>${esc(dt)}</span></div><h3>${esc(t)}</h3>${hl?`<span class="hl">★ ${esc(hl)}</span>`:''}<p>${esc(x)}</p><div class="tg">${tg.map(g=>`<span>${esc(g)}</span>`).join('')}</div>${url==='#gallery'?`<button class="lk gbtn" type="button">${esc(ul)} ⧉</button>`:url?`<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${esc(ul)} ↗</a>`:''}</article>`).join('');
   $('#exps').innerHTML=d.exp.map(([r,o,dt,on,x])=>`<div class="er"><div><h3>${esc(r)}${on?`<span class="now">● ${esc(d.now)}</span>`:''}</h3><div class="o">${esc(o)}</div></div><time>${esc(dt)}</time><p>${esc(x)}</p></div>`).join('');
   $('#certs').innerHTML=d.certs.map(([n,i])=>`<div><b>${esc(n)}</b><span>${esc(i)}</span></div>`).join('');
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
 render(lang);
+const gal=$('#gal'),tr=$('#gtrack');
+const gi=()=>Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);
+const gcount=()=>{$('#gcount').textContent=(gi()+1)+' / '+tr.children.length};
+const go=i=>{const n=tr.children.length;i=(i+n)%n;tr.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
+document.addEventListener('click',e=>{if(e.target.closest('.gbtn')){try{gal.showModal()}catch(err){gal.setAttribute('open','')}tr.scrollLeft=0;gcount()}});
+$('#gclose').addEventListener('click',()=>gal.close());
+gal.addEventListener('click',e=>{if(e.target===gal)gal.close()});
+$('#gprev').addEventListener('click',()=>go(gi()-1));
+$('#gnext').addEventListener('click',()=>go(gi()+1));
+tr.addEventListener('scroll',()=>gcount(),{passive:true});
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#gnext').click();if(e.key==='ArrowLeft')$('#gprev').click()});
 $('#lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';render(lang)});
 const moon='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',sun='M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41';
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
