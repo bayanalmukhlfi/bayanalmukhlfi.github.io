@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayan Almukhlfi portfolio</title>
-<meta name="claude:search" content="A minimal personal portfolio website for a computer science student, with a name and role header, a small Python-code profile card, section titles written like Python commands, projects, experience, certificates and contact details. Visitors scroll through sections, switch between light and dark mode, and switch between English and Arabic. Calm white layout with LinkedIn-style blue and small monospace developer touches, like a simple developer resume site.">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:search" content="A minimal personal portfolio website for a computer science student, with a name and role header, a small Python-code profile card, section titles written like Python commands, projects, experience, certificates and contact details. Visitors scroll through sections, open in dark mode and can switch to light mode, and switch between English and Arabic. Calm white layout with LinkedIn-style blue and small monospace developer touches, like a simple developer resume site.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,7 +252,7 @@ const moon='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',sun='M12 8a4 4 0 1 
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 const syncIcon=()=>$('#tico').setAttribute('d',isDark()?sun:moon);
 syncIcon();
-$('#theme').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';syncIcon()});
+$('#theme').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}syncIcon()});
 const themeObs=new MutationObserver(syncIcon);themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Bayanalmukhlfi@gmail.com');const t=$('#toast');t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1800)}catch(e){}});
 }
