@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayan Almukhlfi portfolio</title>
+<meta name="claude:search" content="A minimal personal portfolio website for a computer science student, with a name and role header, a small Python-code profile card, section titles written like Python commands, projects, experience, certificates and contact details. Visitors scroll through sections, switch between light and dark mode, and switch between English and Arabic. Calm white layout with LinkedIn-style blue and small monospace developer touches, like a simple developer resume site.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0F1115);--alt:light-dark(#F7F8FA,#15181D);--ink:light-dark(#1A1A1A,#ECEDEE);--mute:light-dark(#6B7280,#9BA1A9);
+--pri:light-dark(#0A66C2,#70B5F9);--soft:light-dark(#EAF2FB,#17283A);--line:light-dark(#ECECEC,#262A30);
+--f:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[lang=ar]{--f:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;--m:"IBM Plex Sans Arabic","JetBrains Mono",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.tag{font:500 14px "JetBrains Mono","IBM Plex Sans Arabic",monospace;margin-bottom:10px;direction:ltr;text-align:start;color:var(--mute)}
+[dir=rtl] .tag{text-align:right}
+.tag .o{color:var(--ink)}.tag .f{color:var(--pri)}
+.tag::after{content:"";display:inline-block;width:8px;height:15px;margin-inline-start:6px;vertical-align:-2px;background:var(--pri);opacity:0;transition:opacity .2s}
+section:hover .tag::after{opacity:1;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:32px}
+[lang=ar] h2,[lang=ar] h1{letter-spacing:0;line-height:1.45}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:10px;font:600 15px var(--f);border:1px solid var(--pri);cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.p{background:var(--pri);color:var(--bg)}.s{background:none;color:var(--pri)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+.mono{font-family:var(--m)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 24px "Plus Jakarta Sans",var(--f);letter-spacing:-.03em}.logo b{color:var(--pri)}[lang=ar] .logo{font-family:var(--f);font-weight:700;letter-spacing:0}
+@keyframes blink{50%{opacity:0}}
+.links{display:flex;gap:28px;font-size:15px;color:var(--mute)}.links a:hover{color:var(--ink)}
+.tools{display:flex;gap:6px}
+.ic{min-width:40px;height:40px;padding-inline:10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;font:500 14px "IBM Plex Sans Arabic","Inter",sans-serif}
+.ic:hover{background:var(--alt)}
+@media(max-width:720px){.links{display:none}}
+</style>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><span data-k="logo">bayan</span><b>.</b></a>
+  <div class="links"><a href="#about" data-k="nAbout">About</a><a href="#work" data-k="nWork">Projects</a><a href="#exp" data-k="nExp">Experience</a><a href="#contact" data-k="nContact">Contact</a></div>
+  <div class="tools">
+    <button class="ic" id="theme" aria-label="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="tico" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    <button class="ic" id="lang" aria-label="Switch language">عربي</button>
+  </div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:clamp(64px,10vw,120px)}
+h1{font-size:clamp(40px,5.6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:0 0 10px}
+.role{font-size:clamp(17px,1.8vw,20px);color:var(--pri);font-weight:500}
+.lead{color:var(--mute);font-size:17px;margin-top:18px;max-width:52ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.code{background:var(--alt);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.code .top{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--mute);font:400 12px var(--m)}
+.code .top i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.code pre{margin:0;padding:18px 22px 20px;font:400 14px/1.95 "JetBrains Mono","IBM Plex Sans Arabic",monospace;direction:ltr;text-align:left;overflow-x:auto;white-space:pre;color:var(--ink)}
+.k{color:light-dark(#8B3FD9,#C792EA)}.cn{color:var(--pri);font-weight:500}.s1{color:light-dark(#0F7B6C,#6FD3B8)}.n{color:light-dark(#B45309,#F2B66D)}.c{color:var(--mute);font-style:italic}.at{color:var(--ink)}
+.cur{display:inline-block;width:8px;height:16px;background:var(--pri);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22A06B;margin-inline-start:10px;vertical-align:1px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(34 160 107/.5)}70%{box-shadow:0 0 0 8px rgb(34 160 107/0)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:40px}}
+</style>
+<header class="wrap hero" id="top">
+  <div>
+    <h1 data-k="name">Bayan Almukhlfi</h1>
+    <p class="role" data-k="role">Computer Science Student · Princess Nourah bint Abdulrahman University</p>
+    <div class="acts"><a class="btn p" href="#work" data-k="vWork">View projects</a><a class="btn s" href="#contact" data-k="cMe">Get in touch</a></div>
+  </div>
+  <div class="code" aria-label="Profile summary">
+    <div class="top"><i></i><i></i><i></i>&nbsp; <span data-k="file">profile.py</span></div>
+    <pre id="prof"></pre>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.about p{color:var(--mute);font-size:17px}
+.sk{display:flex;flex-wrap:wrap;gap:8px}
+.sk span{font:400 13px var(--m);padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.about h3{font-size:15px;margin-bottom:14px}
+.sg{padding-block:12px;border-bottom:1px dashed var(--line)}.sg:last-child{border:0}
+.about .sl{font:500 12px var(--m);color:var(--mute);margin-bottom:8px}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:32px}}
+</style>
+<section class="wrap" id="about">
+  <p class="tag" data-m="about">&gt;&gt;&gt; bayan.about()</p>
+  <h2 data-k="h2a">A bit about me</h2>
+  <div class="about">
+    <p data-k="story">I’m a senior Computer Science student at Princess Nourah bint Abdulrahman University. I’ve worked on an AI assistant that corrects Arabic writing, a food delivery app shaped by real user interviews, and testing projects in Java. Outside class, I’m active in student communities like Tuwaiq Club and Google Developer Group on Campus, where I help with events, partnerships and quality.</p>
+    <div><h3 data-k="tool">Technical skills</h3><div class="sk" id="skills"></div></div>
+  </div>
+</section>
+
+<style>
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.pc:hover{border-color:var(--pri)}
+.pc .hd{display:flex;justify-content:space-between;gap:12px;font:400 13px var(--m);color:var(--mute)}
+.pc .hd b{color:var(--pri);font-weight:500}
+.pc h3{font-size:19px;line-height:1.35}
+.pc p{color:var(--mute);font-size:15px;flex:1}
+.pc .tg{display:flex;flex-wrap:wrap;gap:6px}.pc .tg span{font:400 12px var(--m);background:var(--soft);color:var(--pri);padding:3px 9px;border-radius:6px}
+.pc .hl{font-size:13px;font-weight:600;color:var(--pri)}
+@media(max-width:760px){.pj{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="work">
+  <p class="tag" data-m="projects">&gt;&gt;&gt; bayan.projects()</p>
+  <h2 data-k="h2p">Selected projects</h2>
+  <div class="pj" id="projects"></div>
+</section>
+
+<style>
+.ex{display:grid}
+.er{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding-block:20px;border-bottom:1px solid var(--line)}
+.er:first-child{padding-top:0}
+.er h3{font-size:17px}.er .o{color:var(--pri);font-size:15px;font-weight:500}
+.er time{font:400 13px var(--m);color:var(--mute);text-align:end;white-space:nowrap}
+.er p{grid-column:1/-1;color:var(--mute);font-size:15px}
+.now{font:500 12px var(--m);color:var(--pri);margin-inline-start:8px}
+@media(max-width:600px){.er{grid-template-columns:1fr}.er time{text-align:start;grid-row:3}}
+</style>
+<section class="wrap" id="exp">
+  <p class="tag" data-m="experience">&gt;&gt;&gt; bayan.experience()</p>
+  <h2 data-k="h2e">Experience</h2>
+  <div class="ex" id="exps"></div>
+</section>
+
+<style>
+.ed{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;margin-bottom:28px;background:var(--alt)}
+.ed h3{font-size:17px}.ed p{color:var(--mute);font-size:15px}
+.ed time{font:500 13px var(--m);color:var(--pri);align-self:center}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.cl div{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
+.cl b{font-weight:500;font-size:15px}.cl span{color:var(--mute);font-size:13px;text-align:end}
+@media(max-width:700px){.cl{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="creds">
+  <p class="tag" data-m="education">&gt;&gt;&gt; bayan.education()</p>
+  <h2 data-k="h2c">Education &amp; certificates</h2>
+  <div class="ed"><div><h3 data-k="deg">B.Sc. Computer Science</h3><p data-k="uni">Princess Nourah bint Abdulrahman University</p></div><time data-k="grad">Expected 2027</time></div>
+  <div class="cl" id="certs"></div>
+</section>
+
+<style>
+#contact{text-align:center}
+#contact h2{margin-bottom:12px}
+#contact .sub{color:var(--mute);max-width:46ch;margin:0 auto 32px}
+.mail{display:inline-block;font:500 clamp(18px,3vw,26px) var(--m);color:var(--pri);border-bottom:1px solid currentColor;direction:ltr;word-break:break-all}
+.ct{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin:26px 0;color:var(--mute);font-size:15px}
+.ct a:hover{color:var(--pri)}.ct bdi{direction:ltr}
+#toast{display:block;height:20px;margin-top:10px;font:400 13px var(--m);color:var(--pri);opacity:0;transition:opacity .3s}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+
+</style>
+<section class="wrap" id="contact">
+  <p class="tag" data-m="contact">&gt;&gt;&gt; bayan.contact()</p>
+  <h2 data-k="h2t">Let’s talk</h2>
+  <p class="sub" data-k="ctaP">Open to internships, collaborations and student projects. Feel free to reach out.</p>
+  <a class="mail" href="mailto:Bayanalmukhlfi@gmail.com">Bayanalmukhlfi@gmail.com</a>
+  <div class="ct">
+    <a href="tel:+966565873926"><bdi>+966 56 587 3926</bdi></a>
+    <a href="https://www.linkedin.com/in/bayan-almukhlfi-763370358" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+  <button class="btn s" id="copy" data-k="copy">Copy email</button>
+  <span id="toast" data-k="copied">copied ✓</span>
+</section>
+<footer class="wrap"><span data-k="foot">© 2026 Bayan Almukhlfi</span><span class="mono" data-k="built">built with care · riyadh</span></footer>
+
+<script>
+{
+const D={
+en:{skills:['Natural Language Processing','Arabic NLP','Large Language Models','Java','JUnit','EclEmma','Control Flow Graphs','Software Testing','Agile / Scrum','UI/UX Design','Figma','Design Thinking','Usability Testing','Unity','3D Game Development','Computer Networks (TCP/IP)','Cybersecurity'],
+proj:[['01','Hackathon · 2026','Sawab — AI Arabic writing assistant','An AI tool that detects and corrects common Modern Standard Arabic writing mistakes, built with a multidisciplinary team.',['Arabic NLP','AI'],'Top project at Arabthon'],
+['02','Jan – May 2026','Delivr — Food delivery UX/UI','A delivery app prototype that makes fees and free-delivery rules clear, based on interviews, surveys and usability testing.',['UX Research','Figma'],''],
+['03','Feb – May 2026','Sehhaty Pro — AI triage','Project plan for an AI add-on to Sehhaty that analyzes symptoms and routes patients to the right specialist.',['Scrum','WBS','Gantt'],''],
+['04','Feb – May 2026','Software testing project','Tested a Java application with JUnit, parameterized tests, control flow graphs and code coverage with EclEmma.',['JUnit','Java','CFG'],'']],
+exp:[['Public Relations & Quality Committee Member','Tuwaiq Club | PNU','Sep 2026 – Present',1,'Supporting club events, communications and member engagement.'],
+['Quality Member','Ajyalna Alwaidah','Jul 2026 – Present',1,'Helping maintain quality standards across the team’s work.'],
+['External Relations Member','Google Developer Group on Campus – PNU','Aug 2025 – Present',1,'Building relationships with participants and partners, and supporting technical events.'],
+['Quality Member','Robotechx','Sep 2025 – Jul 2026',0,'Improved team organization, accuracy and workflow.'],
+['Events Committee Member','Robotics and Innovation Club','Aug 2024 – Aug 2026',0,'Organized events and coordinated activities. Earned the Active Member Certificate.'],
+['Public Relations Member','Elixir Hub','Oct 2024 – Jul 2026',0,'Promoted activities and community engagement. Earned Outstanding Member Recognition.']],
+now:'current',
+cls:'Bayan',obj:'bayan',cm:'# a little about me',
+prof:[['role','"Computer Science Student"'],['university','("Princess Nourah bint "\n"Abdulrahman University")'],['based','"Riyadh, Saudi Arabia"'],['focus','["AI", "NLP", "UI/UX", "Testing"]'],['graduating','2027'],['status','"open to internships"',1]],
+m:{about:'about',projects:'projects',experience:'experience',education:'education',contact:'contact'},
+certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['NLP Program','Tuwaiq Club · 2026'],['LLMs Program','Tuwaiq Club · 2026'],['Makers Bootcamp – Games','SUNA · 2026'],['Madarik Bootcamp','Alinma Bank · 2026'],['Cybersecurity Fundamentals','Misk Skills · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['AI in Community Service','MCIT · 2025'],['AI Principles (SAMAI)','SDAIA · 2025']],t:{}},
+ar:{skills:['معالجة اللغات الطبيعية','معالجة اللغة العربية','النماذج اللغوية الكبيرة','Java','JUnit','EclEmma','مخططات تدفق التحكم','اختبار البرمجيات','Agile / Scrum','تصميم UI/UX','Figma','التفكير التصميمي','اختبار قابلية الاستخدام','Unity','تطوير ألعاب ثلاثية الأبعاد','شبكات الحاسب (TCP/IP)','الأمن السيبراني'],
+proj:[['01','هاكاثون · 2026','صواب — مساعد ذكي للكتابة العربية','أداة ذكاء اصطناعي تكتشف الأخطاء الشائعة في الكتابة بالفصحى وتصححها، بنيناها بفريق متعدد التخصصات.',['Arabic NLP','AI'],'من أفضل مشاريع عربثون'],
+['02','يناير – مايو 2026','Delivr — تصميم تطبيق توصيل','نموذج أولي لتطبيق توصيل يوضّح الرسوم وشروط التوصيل المجاني، مبني على مقابلات واستبيانات واختبارات قابلية الاستخدام.',['UX Research','Figma'],''],
+['03','فبراير – مايو 2026','صحتي برو — فرز ذكي للمرضى','خطة مشروع لإضافة ذكية لتطبيق صحتي تحلّل الأعراض وتوجّه المريض للتخصص المناسب.',['Scrum','WBS','Gantt'],''],
+['04','فبراير – مايو 2026','مشروع اختبار البرمجيات','اختبار تطبيق Java باستخدام JUnit والاختبارات المعلَّمة ومخططات تدفق التحكم وتغطية الكود عبر EclEmma.',['JUnit','Java','CFG'],'']],
+exp:[['عضوة لجنة العلاقات العامة والجودة','نادي طويق | جامعة الأميرة نورة بنت عبدالرحمن','سبتمبر 2026 – الآن',1,'دعم فعاليات النادي والتواصل وتفاعل الأعضاء.'],
+['عضوة الجودة','أجيالنا الواعدة','يوليو 2026 – الآن',1,'المساهمة في الحفاظ على معايير الجودة في أعمال الفريق.'],
+['عضوة العلاقات الخارجية','مجتمع مطوري قوقل – جامعة الأميرة نورة بنت عبدالرحمن','أغسطس 2025 – الآن',1,'بناء العلاقات مع المشاركين والشركاء ودعم الفعاليات التقنية.'],
+['عضوة الجودة','Robotechx','سبتمبر 2025 – يوليو 2026',0,'تحسين تنظيم الفريق ودقة المهام وسير العمل.'],
+['عضوة لجنة الفعاليات','نادي الروبوتات والابتكار','أغسطس 2024 – أغسطس 2026',0,'تنظيم الفعاليات وتنسيق الأنشطة، والحصول على شهادة العضو الفعّال.'],
+['عضوة العلاقات العامة','Elixir Hub','أكتوبر 2024 – يوليو 2026',0,'الترويج للأنشطة وتعزيز التفاعل المجتمعي، والحصول على تكريم العضو المتميز.']],
+now:'حالياً',
+cls:'بيان',obj:'بيان',cm:'# نبذة سريعة عني',
+prof:[['التخصص','"علوم الحاسب"'],['الجامعة','"جامعة الأميرة نورة بنت عبدالرحمن"'],['المدينة','"الرياض"'],['الاهتمامات','["AI", "NLP", "UI/UX", "اختبار"]'],['التخرج','2027'],['الحالة','"متاحة للتدريب"',1]],
+m:{about:'نبذة',projects:'المشاريع',experience:'الخبرات',education:'التعليم',contact:'تواصل'},
+certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['برنامج معالجة اللغات الطبيعية','نادي طويق · 2026'],['برنامج النماذج اللغوية الكبيرة','نادي طويق · 2026'],['معسكر صنّاع – صناعة الألعاب','صنّاع · 2026'],['معسكر مدارك','مصرف الإنماء · 2026'],['أساسيات الأمن السيبراني','مسك المهارات · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['الذكاء الاصطناعي في خدمة المجتمع','وزارة الاتصالات · 2025'],['مبادئ الذكاء الاصطناعي (سماي)','سدايا · 2025']],
+t:{logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
+vWork:'شاهد المشاريع',cMe:'تواصل معي',h2a:'نبذة عني',
+story:'طالبة علوم حاسب في السنة الأخيرة بجامعة الأميرة نورة بنت عبدالرحمن. عملت على مساعد ذكي يصحّح الكتابة العربية، وتطبيق توصيل طعام صُمّم بناءً على مقابلات حقيقية مع المستخدمين، ومشاريع اختبار بلغة Java. وخارج القاعة، أنا عضوة فاعلة في مجتمعات طلابية مثل نادي طويق ومجتمع مطوري قوقل، أساهم فيها بالفعاليات والشراكات والجودة.',
+tool:'المهارات التقنية',h2p:'مشاريع مختارة',h2e:'الخبرات',h2c:'التعليم والشهادات',deg:'بكالوريوس علوم الحاسب',uni:'جامعة الأميرة نورة بنت عبدالرحمن',grad:'التخرج المتوقع 2027',
+h2t:'لنتحدث',ctaP:'متاحة للتدريب والتعاون والمشاريع الطلابية. يسعدني تواصلك.',copy:'انسخ الإيميل',copied:'تم النسخ ✓',foot:'© 2026 بيان المخلفي'}}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),root=document.documentElement;
+const keys=[...document.querySelectorAll('[data-k]')];
+keys.forEach(el=>{D.en.t[el.dataset.k]=el.textContent});
+function render(l){
+  const d=D[l];root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  keys.forEach(el=>{const v=d.t[el.dataset.k];if(v!=null)el.textContent=v});
+  $('#lang').textContent=l==='ar'?'EN':'عربي';
+  const w=l==='en'?Math.max(...d.prof.map(p=>p[0].length)):0;
+  const val=v=>/^\d+$/.test(v)?`<span class="n">${v}</span>`:esc(v).replace(/&quot;[^&]*?&quot;/g,m=>`<span class="s1">${m}</span>`);
+  $('#prof').innerHTML=`<span class="c">${esc(d.cm)}</span>\n<span class="k">class</span> <bdi class="cn">${esc(d.cls)}</bdi>:\n`+d.prof.map(([k,v,live])=>`    <bdi class="at">${esc(k)}</bdi>${' '.repeat(Math.max(1,w-k.length+1))}= ${v.split('\n').map((p,i)=>i?'\n'+' '.repeat(4+Math.max(w,k.length)+4)+`<bdi>${val(p)}</bdi>`:`<bdi>${val(p)}</bdi>`).join('')}${live?'<span class="live"></span>':''}`).join('\n')+`\n\n<span class="c">&gt;&gt;&gt;</span> <span class="cur"></span>`;
+  document.querySelectorAll('.tag[data-m]').forEach(t=>t.innerHTML=`&gt;&gt;&gt; <bdi class="o">${esc(d.obj)}</bdi>.<bdi class="f">${esc(d.m[t.dataset.m])}</bdi>()`);
+  $('#skills').innerHTML=d.skills.map(s=>`<span>${esc(s)}</span>`).join('');
+  $('#projects').innerHTML=d.proj.map(([n,dt,t,x,tg,hl])=>`<article class="pc"><div class="hd"><b>${n}</b><span>${esc(dt)}</span></div><h3>${esc(t)}</h3>${hl?`<span class="hl">★ ${esc(hl)}</span>`:''}<p>${esc(x)}</p><div class="tg">${tg.map(g=>`<span>${esc(g)}</span>`).join('')}</div></article>`).join('');
+  $('#exps').innerHTML=d.exp.map(([r,o,dt,on,x])=>`<div class="er"><div><h3>${esc(r)}${on?`<span class="now">● ${esc(d.now)}</span>`:''}</h3><div class="o">${esc(o)}</div></div><time>${esc(dt)}</time><p>${esc(x)}</p></div>`).join('');
+  $('#certs').innerHTML=d.certs.map(([n,i])=>`<div><b>${esc(n)}</b><span>${esc(i)}</span></div>`).join('');
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
+render(lang);
+$('#lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';render(lang)});
+const moon='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',sun='M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncIcon=()=>$('#tico').setAttribute('d',isDark()?sun:moon);
+syncIcon();
+$('#theme').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';syncIcon()});
+const themeObs=new MutationObserver(syncIcon);themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Bayanalmukhlfi@gmail.com');const t=$('#toast');t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1800)}catch(e){}});
+}
+</script>
+</body>
+</html>
