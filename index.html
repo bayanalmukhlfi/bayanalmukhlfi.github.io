@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayan Almukhlfi portfolio</title>
+<title>Bayan Almukhlfi · Computer Science</title>
 <meta name="claude:search" content="A minimal personal portfolio website for a computer science student, with a name and role header, a small Python-code profile card, a graduation project showcase with phone app screens, section titles written like Python commands, projects, experience, certificates and contact details. Visitors scroll through sections, open in dark mode and can switch to light mode, and switch between English and Arabic. Calm white layout with LinkedIn-style blue and small monospace developer touches, like a simple developer resume site.">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -302,6 +302,7 @@ function render(l){
   $('#prof').innerHTML=`<span class="c">${esc(d.cm)}</span>\n<span class="k">class</span> <bdi class="cn">${esc(d.cls)}</bdi>:\n`+d.prof.map(([k,v,live])=>`    <bdi class="at">${esc(k)}</bdi>${' '.repeat(Math.max(1,w-k.length+1))}= ${v.split('\n').map((p,i)=>i?'\n'+' '.repeat(4+Math.max(w,k.length)+4)+`<bdi>${val(p)}</bdi>`:`<bdi>${val(p)}</bdi>`).join('')}${live?'<span class="live"></span>':''}`).join('\n')+`\n\n<span class="c">&gt;&gt;&gt;</span> <span class="cur"></span>`;
   document.querySelectorAll('.tag[data-m]').forEach(t=>t.innerHTML=`&gt;&gt;&gt; <bdi class="o">${esc(d.obj)}</bdi>.<bdi class="f">${esc(d.m[t.dataset.m])}</bdi>()`);
   $('#gtrack').innerHTML=d.gal.map(([f,c])=>`<figure><img src="projects/hospital/screens/${f.includes('.')?f:f+'.jpg'}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+  document.title=l==='ar'?'بيان المخلفي · علوم الحاسب':'Bayan Almukhlfi · Computer Science';
   $('#ptrack').innerHTML=d.screens.map(([f,c])=>`<figure><img src="projects/edusight/${f}.webp" alt="EduSight · ${esc(c)}" width="640" height="1300" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
   $('#skills').innerHTML=d.skills.map(s=>`<span>${esc(s)}</span>`).join('');
   $('#projects').innerHTML=d.proj.map(([n,dt,t,x,tg,hl,url,ul])=>`<article class="pc"><div class="hd"><b>${n}</b><span>${esc(dt)}</span></div><h3>${esc(t)}</h3>${hl?`<span class="hl">★ ${esc(hl)}</span>`:''}<p>${esc(x)}</p><div class="tg">${tg.map(g=>`<span>${esc(g)}</span>`).join('')}</div>${url==='#video'?`<button class="lk vbtn" type="button">${esc(ul)} ▶</button>`:url==='#gallery'?`<button class="lk gbtn" type="button">${esc(ul)} ⧉</button>`:url?`<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${esc(ul)} ↗</a>`:''}</article>`).join('');
