@@ -106,7 +106,7 @@ h1{font-size:clamp(40px,5.6vw,60px);font-weight:700;letter-spacing:-.03em;line-h
   <p class="tag" data-m="about">&gt;&gt;&gt; bayan.about()</p>
   <h2 data-k="h2a">A bit about me</h2>
   <div class="about">
-    <p data-k="story">I’m a senior Computer Science student at Princess Nourah bint Abdulrahman University. I’ve worked on an AI assistant that corrects Arabic writing, a food delivery app shaped by real user interviews, and testing projects in Java. Outside class, I’m active in student communities like Tuwaiq Club and Google Developer Group on Campus, where I help with events, partnerships and quality.</p>
+    <p data-k="story">I’m a senior Computer Science student at Princess Nourah bint Abdulrahman University. I’ve built an AI tutor that corrects Arabic spelling, an AI agent that checks the quality of genome sequencing data, a smart-city game in Unity, and a full hospital system in Java. Outside class, I’m active in student communities like Tuwaiq Club and Google Developer Group on Campus, where I help with events, partnerships and quality.</p>
     <div><h3 data-k="tool">Technical skills</h3><div class="sk" id="skills"></div></div>
   </div>
 </section>
@@ -121,6 +121,7 @@ h1{font-size:clamp(40px,5.6vw,60px);font-weight:700;letter-spacing:-.03em;line-h
 .pc p{color:var(--mute);font-size:15px;flex:1}
 .pc .tg{display:flex;flex-wrap:wrap;gap:6px}.pc .tg span{font:400 12px var(--m);background:var(--soft);color:var(--pri);padding:3px 9px;border-radius:6px}
 .pc .hl{font-size:13px;font-weight:600;color:var(--pri)}
+.pc .lk{align-self:flex-start;margin-top:4px;font-weight:600;font-size:14px;color:var(--pri);border-bottom:1px solid currentColor}
 @media(max-width:760px){.pj{grid-template-columns:1fr}}
 </style>
 <section class="wrap" id="work">
@@ -189,11 +190,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 <script>
 {
 const D={
-en:{skills:['Natural Language Processing','Arabic NLP','Large Language Models','Java','JUnit','EclEmma','Control Flow Graphs','Software Testing','Agile / Scrum','UI/UX Design','Figma','Design Thinking','Usability Testing','Unity','3D Game Development','Computer Networks (TCP/IP)','Cybersecurity'],
-proj:[['01','Hackathon · 2026','Sawab — AI Arabic writing assistant','An AI tool that detects and corrects common Modern Standard Arabic writing mistakes, built with a multidisciplinary team.',['Arabic NLP','AI'],'Top project at Arabthon'],
-['02','Jan – May 2026','Delivr — Food delivery UX/UI','A delivery app prototype that makes fees and free-delivery rules clear, based on interviews, surveys and usability testing.',['UX Research','Figma'],''],
-['03','Feb – May 2026','Sehhaty Pro — AI triage','Project plan for an AI add-on to Sehhaty that analyzes symptoms and routes patients to the right specialist.',['Scrum','WBS','Gantt'],''],
-['04','Feb – May 2026','Software testing project','Tested a Java application with JUnit, parameterized tests, control flow graphs and code coverage with EclEmma.',['JUnit','Java','CFG'],'']],
+en:{skills:['Python','PyTorch','Hugging Face Transformers','scikit-learn','pandas','Natural Language Processing','Arabic NLP','Large Language Models','Java','JavaFX','SQL','JUnit','Software Testing','Agile / Scrum','UI/UX Design','Figma','Unity','Computer Networks (TCP/IP)','Cybersecurity'],
+proj:[['01','Arabthon Hackathon · 2026','Sawab — AI Arabic spelling tutor','A hybrid system that fine-tunes CAMeLBERT to classify Arabic spelling errors (hamza and taa marbuta), corrects them with rule-based modules, and explains the rule behind each mistake.',['Python','CAMeLBERT','Hugging Face','PyTorch','Arabic NLP'],'Top project at Arabthon','',''],
+['02','Replit × Tuwaiq Club · 2026','GenoIQ — AI agent for sequencing QC','Turns FastQC reports into clear, actionable insights: rule-based checks on all nine modules, assay-aware flags, an advisory AI diagnosis and a suggested fastp cleanup command. Tested on 14 public sequencing files from NCBI.',['AI Agents','Bioinformatics','Data Visualization'],'','https://claude.ai/artifact/VYhidPVb3wX1ujwFzGPeS9','Live demo'],
+['03','SUNA Hackathon · 2026','NexLeaders — smart city game','A 3D educational game inspired by Saudi Vision 2030. Players lead a smart city and balance air quality, water, budget, jobs and traffic, guided by Nexa, an in-game AI advisor that reads the city’s indicators.',['Unity','Game Design','3D','Gamification'],'','',''],
+['04','Advanced Programming · 2025','Hospital Management System','A JavaFX desktop app for booking hospital appointments with three roles (patient, doctor, admin), built on an Oracle SQL database with an MVC structure and 13 controllers.',['Java','JavaFX','Oracle SQL','MVC'],'','','']],
 exp:[['Public Relations & Quality Committee Member','Tuwaiq Club | PNU','Sep 2026 – Present',1,'Supporting club events, communications and member engagement.'],
 ['Quality Member','Ajyalna Alwaidah','Jul 2026 – Present',1,'Helping maintain quality standards across the team’s work.'],
 ['External Relations Member','Google Developer Group on Campus – PNU','Aug 2025 – Present',1,'Building relationships with participants and partners, and supporting technical events.'],
@@ -205,11 +206,11 @@ cls:'Bayan',obj:'bayan',cm:'# a little about me',
 prof:[['role','"Computer Science Student"'],['university','("Princess Nourah bint "\n"Abdulrahman University")'],['based','"Riyadh, Saudi Arabia"'],['focus','["AI", "NLP", "UI/UX", "Testing"]'],['graduating','2027'],['status','"open to internships"',1]],
 m:{about:'about',projects:'projects',experience:'experience',education:'education',contact:'contact'},
 certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['NLP Program','Tuwaiq Club · 2026'],['LLMs Program','Tuwaiq Club · 2026'],['Makers Bootcamp – Games','SUNA · 2026'],['Madarik Bootcamp','Alinma Bank · 2026'],['Cybersecurity Fundamentals','Misk Skills · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['AI in Community Service','MCIT · 2025'],['AI Principles (SAMAI)','SDAIA · 2025']],t:{}},
-ar:{skills:['معالجة اللغات الطبيعية','معالجة اللغة العربية','النماذج اللغوية الكبيرة','Java','JUnit','EclEmma','مخططات تدفق التحكم','اختبار البرمجيات','Agile / Scrum','تصميم UI/UX','Figma','التفكير التصميمي','اختبار قابلية الاستخدام','Unity','تطوير ألعاب ثلاثية الأبعاد','شبكات الحاسب (TCP/IP)','الأمن السيبراني'],
-proj:[['01','هاكاثون · 2026','صواب — مساعد ذكي للكتابة العربية','أداة ذكاء اصطناعي تكتشف الأخطاء الشائعة في الكتابة بالفصحى وتصححها، بنيناها بفريق متعدد التخصصات.',['Arabic NLP','AI'],'من أفضل مشاريع عربثون'],
-['02','يناير – مايو 2026','Delivr — تصميم تطبيق توصيل','نموذج أولي لتطبيق توصيل يوضّح الرسوم وشروط التوصيل المجاني، مبني على مقابلات واستبيانات واختبارات قابلية الاستخدام.',['UX Research','Figma'],''],
-['03','فبراير – مايو 2026','صحتي برو — فرز ذكي للمرضى','خطة مشروع لإضافة ذكية لتطبيق صحتي تحلّل الأعراض وتوجّه المريض للتخصص المناسب.',['Scrum','WBS','Gantt'],''],
-['04','فبراير – مايو 2026','مشروع اختبار البرمجيات','اختبار تطبيق Java باستخدام JUnit والاختبارات المعلَّمة ومخططات تدفق التحكم وتغطية الكود عبر EclEmma.',['JUnit','Java','CFG'],'']],
+ar:{skills:['Python','PyTorch','Hugging Face Transformers','scikit-learn','pandas','معالجة اللغات الطبيعية','معالجة اللغة العربية','النماذج اللغوية الكبيرة','Java','JavaFX','SQL','JUnit','اختبار البرمجيات','Agile / Scrum','تصميم UI/UX','Figma','Unity','شبكات الحاسب (TCP/IP)','الأمن السيبراني'],
+proj:[['01','هاكاثون عربثون · 2026','صواب — مساعد ذكي لتعليم الإملاء العربي','نظام هجين يدرّب نموذج CAMeLBERT على تصنيف الأخطاء الإملائية العربية (الهمزة والتاء المربوطة)، ويصححها بوحدات قواعد، ويشرح القاعدة وراء كل خطأ.',['Python','CAMeLBERT','Hugging Face','PyTorch','Arabic NLP'],'من أفضل مشاريع عربثون','',''],
+['02','ريبلت × نادي طويق · 2026','GenoIQ — وكيل ذكي لفحص جودة بيانات الجينوم','يحوّل تقارير FastQC إلى نتائج واضحة وقابلة للتنفيذ: فحص بالقواعد لجميع الوحدات التسع، وتنبيهات تراعي نوع التحليل، وتشخيص استرشادي بالذكاء الاصطناعي، واقتراح أمر fastp للتنظيف. مُختبر على 14 ملفاً عاماً من NCBI.',['AI Agents','Bioinformatics','Data Visualization'],'','https://claude.ai/artifact/VYhidPVb3wX1ujwFzGPeS9','جرّبه مباشرة'],
+['03','هاكاثون صنّاع · 2026','NexLeaders — لعبة قيادة مدينة ذكية','لعبة تعليمية ثلاثية الأبعاد مستوحاة من رؤية 2030. يقود اللاعب مدينة ذكية ويوازن بين جودة الهواء والمياه والميزانية والتوظيف والزحام، بمساعدة Nexa، مساعد ذكي داخل اللعبة يحلل مؤشرات المدينة.',['Unity','Game Design','3D','Gamification'],'','',''],
+['04','البرمجة المتقدمة · 2025','نظام إدارة المستشفى','تطبيق سطح مكتب بـ JavaFX لحجز مواعيد المستشفى بثلاث صلاحيات (مريض، طبيب، مدير)، مبني على قاعدة بيانات Oracle SQL بنمط MVC و13 وحدة تحكم.',['Java','JavaFX','Oracle SQL','MVC'],'','','']],
 exp:[['عضوة لجنة العلاقات العامة والجودة','نادي طويق | جامعة الأميرة نورة بنت عبدالرحمن','سبتمبر 2026 – الآن',1,'دعم فعاليات النادي والتواصل وتفاعل الأعضاء.'],
 ['عضوة الجودة','أجيالنا الواعدة','يوليو 2026 – الآن',1,'المساهمة في الحفاظ على معايير الجودة في أعمال الفريق.'],
 ['عضوة العلاقات الخارجية','مجتمع مطوري قوقل – جامعة الأميرة نورة بنت عبدالرحمن','أغسطس 2025 – الآن',1,'بناء العلاقات مع المشاركين والشركاء ودعم الفعاليات التقنية.'],
@@ -223,7 +224,7 @@ m:{about:'نبذة',projects:'المشاريع',experience:'الخبرات',educ
 certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['برنامج معالجة اللغات الطبيعية','نادي طويق · 2026'],['برنامج النماذج اللغوية الكبيرة','نادي طويق · 2026'],['معسكر صنّاع – صناعة الألعاب','صنّاع · 2026'],['معسكر مدارك','مصرف الإنماء · 2026'],['أساسيات الأمن السيبراني','مسك المهارات · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['الذكاء الاصطناعي في خدمة المجتمع','وزارة الاتصالات · 2025'],['مبادئ الذكاء الاصطناعي (سماي)','سدايا · 2025']],
 t:{logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
 vWork:'شاهد المشاريع',cMe:'تواصل معي',h2a:'نبذة عني',
-story:'طالبة علوم حاسب في السنة الأخيرة بجامعة الأميرة نورة بنت عبدالرحمن. عملت على مساعد ذكي يصحّح الكتابة العربية، وتطبيق توصيل طعام صُمّم بناءً على مقابلات حقيقية مع المستخدمين، ومشاريع اختبار بلغة Java. وخارج القاعة، أنا عضوة فاعلة في مجتمعات طلابية مثل نادي طويق ومجتمع مطوري قوقل، أساهم فيها بالفعاليات والشراكات والجودة.',
+story:'طالبة علوم حاسب في السنة الأخيرة بجامعة الأميرة نورة بنت عبدالرحمن. بنيت مساعداً ذكياً يصحّح الإملاء العربي، ووكيلاً ذكياً يفحص جودة بيانات التسلسل الجيني، ولعبة مدينة ذكية بـ Unity، ونظاماً متكاملاً لإدارة المستشفى بـ Java. وخارج القاعة، أنا عضوة فاعلة في مجتمعات طلابية مثل نادي طويق ومجتمع مطوري قوقل، أساهم فيها بالفعاليات والشراكات والجودة.',
 tool:'المهارات التقنية',h2p:'مشاريع مختارة',h2e:'الخبرات',h2c:'التعليم والشهادات',deg:'بكالوريوس علوم الحاسب',uni:'جامعة الأميرة نورة بنت عبدالرحمن',grad:'التخرج المتوقع 2027',
 h2t:'لنتحدث',ctaP:'متاحة للتدريب والتعاون والمشاريع الطلابية. يسعدني تواصلك.',copy:'انسخ الإيميل',copied:'تم النسخ ✓',foot:'© 2026 بيان المخلفي'}}
 };
@@ -240,7 +241,7 @@ function render(l){
   $('#prof').innerHTML=`<span class="c">${esc(d.cm)}</span>\n<span class="k">class</span> <bdi class="cn">${esc(d.cls)}</bdi>:\n`+d.prof.map(([k,v,live])=>`    <bdi class="at">${esc(k)}</bdi>${' '.repeat(Math.max(1,w-k.length+1))}= ${v.split('\n').map((p,i)=>i?'\n'+' '.repeat(4+Math.max(w,k.length)+4)+`<bdi>${val(p)}</bdi>`:`<bdi>${val(p)}</bdi>`).join('')}${live?'<span class="live"></span>':''}`).join('\n')+`\n\n<span class="c">&gt;&gt;&gt;</span> <span class="cur"></span>`;
   document.querySelectorAll('.tag[data-m]').forEach(t=>t.innerHTML=`&gt;&gt;&gt; <bdi class="o">${esc(d.obj)}</bdi>.<bdi class="f">${esc(d.m[t.dataset.m])}</bdi>()`);
   $('#skills').innerHTML=d.skills.map(s=>`<span>${esc(s)}</span>`).join('');
-  $('#projects').innerHTML=d.proj.map(([n,dt,t,x,tg,hl])=>`<article class="pc"><div class="hd"><b>${n}</b><span>${esc(dt)}</span></div><h3>${esc(t)}</h3>${hl?`<span class="hl">★ ${esc(hl)}</span>`:''}<p>${esc(x)}</p><div class="tg">${tg.map(g=>`<span>${esc(g)}</span>`).join('')}</div></article>`).join('');
+  $('#projects').innerHTML=d.proj.map(([n,dt,t,x,tg,hl,url,ul])=>`<article class="pc"><div class="hd"><b>${n}</b><span>${esc(dt)}</span></div><h3>${esc(t)}</h3>${hl?`<span class="hl">★ ${esc(hl)}</span>`:''}<p>${esc(x)}</p><div class="tg">${tg.map(g=>`<span>${esc(g)}</span>`).join('')}</div>${url?`<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${esc(ul)} ↗</a>`:''}</article>`).join('');
   $('#exps').innerHTML=d.exp.map(([r,o,dt,on,x])=>`<div class="er"><div><h3>${esc(r)}${on?`<span class="now">● ${esc(d.now)}</span>`:''}</h3><div class="o">${esc(o)}</div></div><time>${esc(dt)}</time><p>${esc(x)}</p></div>`).join('');
   $('#certs').innerHTML=d.certs.map(([n,i])=>`<div><b>${esc(n)}</b><span>${esc(i)}</span></div>`).join('');
   try{localStorage.setItem('lang',l)}catch(e){}
