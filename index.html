@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayan Almukhlfi portfolio</title>
-<meta name="claude:search" content="A minimal personal portfolio website for a computer science student, with a name and role header, a small Python-code profile card, section titles written like Python commands, projects, experience, certificates and contact details. Visitors scroll through sections, open in dark mode and can switch to light mode, and switch between English and Arabic. Calm white layout with LinkedIn-style blue and small monospace developer touches, like a simple developer resume site.">
+<meta name="claude:search" content="A minimal personal portfolio website for a computer science student, with a name and role header, a small Python-code profile card, a graduation project showcase with phone app screens, section titles written like Python commands, projects, experience, certificates and contact details. Visitors scroll through sections, open in dark mode and can switch to light mode, and switch between English and Arabic. Calm white layout with LinkedIn-style blue and small monospace developer touches, like a simple developer resume site.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
@@ -57,7 +57,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 </style>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top"><span data-k="logo">bayan</span><b>.</b></a>
-  <div class="links"><a href="#about" data-k="nAbout">About</a><a href="#work" data-k="nWork">Projects</a><a href="#exp" data-k="nExp">Experience</a><a href="#contact" data-k="nContact">Contact</a></div>
+  <div class="links"><a href="#about" data-k="nAbout">About</a><a href="#grad" data-k="nGrad">Graduation</a><a href="#work" data-k="nWork">Projects</a><a href="#exp" data-k="nExp">Experience</a><a href="#contact" data-k="nContact">Contact</a></div>
   <div class="tools">
     <button class="ic" id="theme" aria-label="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="tico" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     <button class="ic" id="lang" aria-label="Switch language">عربي</button>
@@ -114,6 +114,43 @@ h1{font-size:clamp(40px,5.6vw,60px);font-weight:700;letter-spacing:-.03em;line-h
   <div class="about">
     <p data-k="story">I’m a senior Computer Science student at Princess Nourah bint Abdulrahman University. I’ve built an AI tutor that corrects Arabic spelling, an AI agent that checks the quality of genome sequencing data, a smart-city game in Unity, and a full hospital system in Java. Outside class, I’m active in student communities like Tuwaiq Club and Google Developer Group on Campus, where I help with events, partnerships and quality.</p>
     <div><h3 data-k="tool">Technical skills</h3><div class="sk" id="skills"></div></div>
+  </div>
+</section>
+
+<style>
+#grad .gp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);background:linear-gradient(160deg,color-mix(in srgb,var(--pri) 10%,var(--bg)),var(--bg) 60%)}
+#grad .badge{display:inline-flex;gap:8px;align-items:center;font:500 12px var(--m);color:var(--pri);border:1px solid color-mix(in srgb,var(--pri) 40%,transparent);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+#grad h3{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.02em}
+[lang=ar] #grad h3{letter-spacing:0;line-height:1.5}
+#grad .sub{color:var(--pri);font-weight:500;margin:6px 0 14px}
+#grad p.d{color:var(--mute);font-size:16px}
+#grad .meta{display:grid;gap:6px;margin:18px 0;font-size:14px;color:var(--mute)}
+#grad .meta b{color:var(--ink);font-weight:500}
+#grad .tg{display:flex;flex-wrap:wrap;gap:6px}#grad .tg span{font:400 12px var(--m);background:var(--soft);color:var(--pri);padding:3px 9px;border-radius:6px}
+.phones{position:relative}
+.ptrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.ptrack figure{flex:0 0 clamp(170px,22vw,210px);margin:0;scroll-snap-align:start}
+.ptrack img{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 22px rgb(0 0 0/.25))}
+.ptrack figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+.pnav{display:flex;gap:8px;justify-content:flex-end}
+@media(max-width:900px){#grad .gp{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="grad">
+  <p class="tag" data-m="graduation">&gt;&gt;&gt; bayan.graduation()</p>
+  <h2 data-k="h2g">Graduation project</h2>
+  <div class="gp">
+    <div>
+      <span class="badge" data-k="gpst">● Phase 1 · Analysis &amp; design complete</span>
+      <h3>EduSight</h3>
+      <p class="sub" data-k="gpsub">See the why behind every mistake</p>
+      <p class="d" data-k="gpd">A bilingual platform that reads handwritten exam answers, classifies each mistake as conceptual, execution or misinterpretation, and explains its likely cause. Students get a knowledge map of their mastery and an AI study assistant that guides with hints; faculty get an anonymized class dashboard, and final grading always stays with them.</p>
+      <div class="meta"><span><b data-k="gpm1">Princess Nourah bint Abdulrahman University</b></span><span data-k="gpm2">Team of 4 · Supervised by Dr. Eatedal Alabdulkareem</span><span data-k="gpm3">Planned stack: React · FastAPI · PostgreSQL · Qwen2.5-VL</span></div>
+      <div class="tg"><span>UI/UX</span><span>Figma</span><span>System Design</span><span>UML</span><span>AI / Vision</span><span>EN · AR</span></div>
+    </div>
+    <div class="phones">
+      <div class="ptrack" id="ptrack"></div>
+      <div class="pnav"><button class="ic" id="pprev" aria-label="Previous screens">‹</button><button class="ic" id="pnext" aria-label="Next screens">›</button></div>
+    </div>
   </div>
 </section>
 
@@ -222,10 +259,11 @@ exp:[['Public Relations & Quality Committee Member','Tuwaiq Club | PNU','Sep 202
 ['Events Committee Member','Robotics and Innovation Club','Aug 2024 – Aug 2026',0,'Organized events and coordinated activities. Earned the Active Member Certificate.'],
 ['Public Relations Member','Elixir Hub','Oct 2024 – Jul 2026',0,'Promoted activities and community engagement. Earned Outstanding Member Recognition.']],
 now:'current',
+screens:[['s01-welcome','Welcome'],['s08-student-home','Student home'],['s10-error-analysis','Error analysis results'],['s11-knowledge-map','Knowledge map'],['s12-ai-assistant','AI study assistant'],['s14-faculty-home','Faculty home'],['s19-upload-sheets','Uploading answer sheets'],['s23-batch-dashboard','Class insights dashboard'],['s08-student-home-ar','Arabic interface']],
 gal:[['system-hierarchy.png','System hierarchy: screens for each role'],['uml-class-diagram.png','UML class diagram: an abstract User class with Admin, Patient and Doctor'],['database-schema.png','Database schema: five related tables'],['patient-dashboard','Patient dashboard'],['book-appointment','Booking an appointment'],['my-appointments','My appointments'],['visit-history','Visit history and doctor notes'],['doctor-dashboard','Doctor dashboard'],['manage-appointments','Doctor: managing appointment requests'],['add-visit-notes','Doctor: adding visit notes'],['admin-dashboard','Admin dashboard'],['manage-users','Admin: managing users'],['system-scheduling','Admin: system-wide scheduling']],
 cls:'Bayan',obj:'bayan',cm:'# a little about me',
 prof:[['role','"Computer Science Student"'],['based','"Riyadh, Saudi Arabia"'],['focus','["AI", "NLP", "UI/UX", "Testing"]'],['graduating','2027'],['status','"open to internships"',1]],
-m:{about:'about',projects:'projects',experience:'experience',education:'education',contact:'contact'},
+m:{graduation:'graduation',about:'about',projects:'projects',experience:'experience',education:'education',contact:'contact'},
 certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['NLP Program','Tuwaiq Club · 2026'],['LLMs Program','Tuwaiq Club · 2026'],['Makers Bootcamp – Games','SUNA · 2026'],['Madarik Bootcamp','Alinma Bank · 2026'],['Cybersecurity Fundamentals','Misk Skills · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['AI in Community Service','MCIT · 2025'],['AI Principles (SAMAI)','SDAIA · 2025']],t:{}},
 ar:{skills:['Python','PyTorch','Hugging Face Transformers','scikit-learn','pandas','معالجة اللغات الطبيعية','معالجة اللغة العربية','النماذج اللغوية الكبيرة','Java','JavaFX','SQL','JUnit','اختبار البرمجيات','Agile / Scrum','تصميم UI/UX','Figma','Unity','شبكات الحاسب (TCP/IP)','الأمن السيبراني'],
 proj:[['01','هاكاثون عربثون · 2026','صواب — مساعد ذكي لتعليم الإملاء العربي','نظام هجين يدرّب نموذج CAMeLBERT على تصنيف الأخطاء الإملائية العربية (الهمزة والتاء المربوطة)، ويصححها بوحدات قواعد، ويشرح القاعدة وراء كل خطأ.',['Python','CAMeLBERT','Hugging Face','PyTorch','Arabic NLP'],'من أفضل مشاريع عربثون','https://github.com/bayanalmukhlfi/bayanalmukhlfi.github.io/tree/main/projects/sawab','شاهد الكود'],
@@ -239,12 +277,13 @@ exp:[['عضوة لجنة العلاقات العامة والجودة','نادي
 ['عضوة لجنة الفعاليات','نادي الروبوتات والابتكار','أغسطس 2024 – أغسطس 2026',0,'تنظيم الفعاليات وتنسيق الأنشطة، والحصول على شهادة العضو الفعّال.'],
 ['عضوة العلاقات العامة','Elixir Hub','أكتوبر 2024 – يوليو 2026',0,'الترويج للأنشطة وتعزيز التفاعل المجتمعي، والحصول على تكريم العضو المتميز.']],
 now:'حالياً',
+screens:[['s08-student-home-ar','الواجهة العربية'],['s01-welcome','شاشة الترحيب'],['s08-student-home','الصفحة الرئيسية للطالبة'],['s10-error-analysis','نتائج تحليل الأخطاء'],['s11-knowledge-map','خريطة المعرفة'],['s12-ai-assistant','مساعد الدراسة الذكي'],['s14-faculty-home','الصفحة الرئيسية لعضو هيئة التدريس'],['s19-upload-sheets','رفع أوراق الإجابات'],['s23-batch-dashboard','لوحة تحليلات الدفعة']],
 gal:[['system-hierarchy.png','هيكل النظام: الشاشات لكل نوع مستخدم'],['uml-class-diagram.png','مخطط الكلاسات UML: كلاس User مجرد يرث منه المدير والمريض والطبيب'],['database-schema.png','مخطط قاعدة البيانات: خمسة جداول مترابطة'],['patient-dashboard','لوحة المريض'],['book-appointment','حجز موعد'],['my-appointments','مواعيدي'],['visit-history','سجل الزيارات وملاحظات الطبيب'],['doctor-dashboard','لوحة الطبيب'],['manage-appointments','الطبيب: إدارة طلبات المواعيد'],['add-visit-notes','الطبيب: إضافة ملاحظات الزيارة'],['admin-dashboard','لوحة المدير'],['manage-users','المدير: إدارة المستخدمين'],['system-scheduling','المدير: جدولة النظام كاملاً']],
 cls:'بيان',obj:'بيان',cm:'# نبذة سريعة عني',
 prof:[['التخصص','"علوم الحاسب"'],['المدينة','"الرياض"'],['الاهتمامات','["AI", "NLP", "UI/UX", "اختبار"]'],['التخرج','2027'],['الحالة','"متاحة للتدريب"',1]],
-m:{about:'نبذة',projects:'المشاريع',experience:'الخبرات',education:'التعليم',contact:'تواصل'},
+m:{graduation:'مشروع_التخرج',about:'نبذة',projects:'المشاريع',experience:'الخبرات',education:'التعليم',contact:'تواصل'},
 certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['برنامج معالجة اللغات الطبيعية','نادي طويق · 2026'],['برنامج النماذج اللغوية الكبيرة','نادي طويق · 2026'],['معسكر صنّاع – صناعة الألعاب','صنّاع · 2026'],['معسكر مدارك','مصرف الإنماء · 2026'],['أساسيات الأمن السيبراني','مسك المهارات · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['الذكاء الاصطناعي في خدمة المجتمع','وزارة الاتصالات · 2025'],['مبادئ الذكاء الاصطناعي (سماي)','سدايا · 2025']],
-t:{bw:'أبني بـ',vidS:'طريقة اللعب',vidL:'الفيديو ما اشتغل؟ افتحه في Google Drive ↗',galT:'نظام إدارة المستشفى',logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
+t:{nGrad:'مشروع التخرج',h2g:'مشروع التخرج',gpst:'● المرحلة الأولى · اكتمل التحليل والتصميم',gpsub:'افهم سبب كل خطأ',gpd:'منصة ثنائية اللغة تقرأ إجابات الاختبارات المكتوبة بخط اليد، وتصنّف كل خطأ إلى مفاهيمي أو في التطبيق أو سوء فهم للسؤال، وتشرح سببه المحتمل. تحصل الطالبة على خريطة معرفة لمستواها في كل موضوع ومساعد دراسة ذكي يرشدها بالتلميحات، ويحصل عضو هيئة التدريس على لوحة تحليلات مجهولة الهوية للدفعة، ويبقى قرار الدرجات النهائي بيده دائماً.',gpm1:'جامعة الأميرة نورة بنت عبدالرحمن',gpm2:'فريق من 4 طالبات · بإشراف د. اعتدال العبدالكريم',gpm3:'التقنيات المخطط لها: React · FastAPI · PostgreSQL · Qwen2.5-VL',bw:'أبني بـ',vidS:'طريقة اللعب',vidL:'الفيديو ما اشتغل؟ افتحه في Google Drive ↗',galT:'نظام إدارة المستشفى',logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
 vWork:'شاهد المشاريع',cMe:'تواصل معي',h2a:'نبذة عني',
 story:'طالبة علوم حاسب في السنة الأخيرة بجامعة الأميرة نورة بنت عبدالرحمن. بنيت مساعداً ذكياً يصحّح الإملاء العربي، ووكيلاً ذكياً يفحص جودة بيانات التسلسل الجيني، ولعبة مدينة ذكية بـ Unity، ونظاماً متكاملاً لإدارة المستشفى بـ Java. وخارج القاعة، أنا عضوة فاعلة في مجتمعات طلابية مثل نادي طويق ومجتمع مطوري قوقل، أساهم فيها بالفعاليات والشراكات والجودة.',
 tool:'المهارات التقنية',h2p:'مشاريع مختارة',h2e:'الخبرات',h2c:'التعليم والشهادات',deg:'بكالوريوس علوم الحاسب',uni:'جامعة الأميرة نورة بنت عبدالرحمن',grad:'التخرج المتوقع 2027',
@@ -263,6 +302,7 @@ function render(l){
   $('#prof').innerHTML=`<span class="c">${esc(d.cm)}</span>\n<span class="k">class</span> <bdi class="cn">${esc(d.cls)}</bdi>:\n`+d.prof.map(([k,v,live])=>`    <bdi class="at">${esc(k)}</bdi>${' '.repeat(Math.max(1,w-k.length+1))}= ${v.split('\n').map((p,i)=>i?'\n'+' '.repeat(4+Math.max(w,k.length)+4)+`<bdi>${val(p)}</bdi>`:`<bdi>${val(p)}</bdi>`).join('')}${live?'<span class="live"></span>':''}`).join('\n')+`\n\n<span class="c">&gt;&gt;&gt;</span> <span class="cur"></span>`;
   document.querySelectorAll('.tag[data-m]').forEach(t=>t.innerHTML=`&gt;&gt;&gt; <bdi class="o">${esc(d.obj)}</bdi>.<bdi class="f">${esc(d.m[t.dataset.m])}</bdi>()`);
   $('#gtrack').innerHTML=d.gal.map(([f,c])=>`<figure><img src="projects/hospital/screens/${f.includes('.')?f:f+'.jpg'}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+  $('#ptrack').innerHTML=d.screens.map(([f,c])=>`<figure><img src="projects/edusight/${f}.webp" alt="EduSight · ${esc(c)}" width="640" height="1300" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
   $('#skills').innerHTML=d.skills.map(s=>`<span>${esc(s)}</span>`).join('');
   $('#projects').innerHTML=d.proj.map(([n,dt,t,x,tg,hl,url,ul])=>`<article class="pc"><div class="hd"><b>${n}</b><span>${esc(dt)}</span></div><h3>${esc(t)}</h3>${hl?`<span class="hl">★ ${esc(hl)}</span>`:''}<p>${esc(x)}</p><div class="tg">${tg.map(g=>`<span>${esc(g)}</span>`).join('')}</div>${url==='#video'?`<button class="lk vbtn" type="button">${esc(ul)} ▶</button>`:url==='#gallery'?`<button class="lk gbtn" type="button">${esc(ul)} ⧉</button>`:url?`<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${esc(ul)} ↗</a>`:''}</article>`).join('');
   $('#exps').innerHTML=d.exp.map(([r,o,dt,on,x])=>`<div class="er"><div><h3>${esc(r)}${on?`<span class="now">● ${esc(d.now)}</span>`:''}</h3><div class="o">${esc(o)}</div></div><time>${esc(dt)}</time><p>${esc(x)}</p></div>`).join('');
@@ -274,6 +314,8 @@ render(lang);
 {const words=['Python','PyTorch','CAMeLBERT','Java','JavaFX','SQL','Unity','Figma'];const tw=$('#tw');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let wi=0,ci=words[0].length,del=true;
  if(!still){const tick=()=>{const w=words[wi];if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci>=words[wi].length){del=true;tw.textContent=words[wi];return setTimeout(tick,1600)}}tw.textContent=words[wi].slice(0,Math.max(ci,0));setTimeout(tick,del?45:90)};setTimeout(tick,1600)}}
+const pt=$('#ptrack');const pstep=d=>pt.scrollBy({left:(root.dir==='rtl'?-1:1)*d*(pt.firstElementChild?.offsetWidth+18||200),behavior:'smooth'});
+$('#pprev').addEventListener('click',()=>pstep(-1));$('#pnext').addEventListener('click',()=>pstep(1));
 const gal=$('#gal'),tr=$('#gtrack');
 const gi=()=>Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);
 const gcount=()=>{$('#gcount').textContent=(gi()+1)+' / '+tr.children.length};
