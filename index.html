@@ -68,6 +68,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:clamp(64px,10vw,120px)}
 h1{font-size:clamp(40px,5.6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:0 0 10px}
 .role{font-size:clamp(17px,1.8vw,20px);color:var(--pri);font-weight:500}
+.hero>div:first-child{position:relative}
+.hero>div:first-child::before{content:"";position:absolute;inset:-60px -40px -60px -60px;z-index:-1;background:radial-gradient(color-mix(in srgb,var(--pri) 35%,transparent) 1px,transparent 1.5px) 0 0/22px 22px;-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);opacity:.6}
+.type{margin-top:18px;font:500 15px "JetBrains Mono","IBM Plex Sans Arabic",monospace;color:var(--mute)}
+.type .pr{color:var(--pri)}.type b{color:var(--ink);font-weight:500}
+.type i{display:inline-block;width:8px;height:16px;background:var(--pri);vertical-align:-3px;margin-left:2px;animation:blink 1.1s steps(1) infinite}
 .lead{color:var(--mute);font-size:17px;margin-top:18px;max-width:52ch}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .code{background:var(--alt);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -84,6 +89,7 @@ h1{font-size:clamp(40px,5.6vw,60px);font-weight:700;letter-spacing:-.03em;line-h
   <div>
     <h1 data-k="name">Bayan Almukhlfi</h1>
     <p class="role" data-k="role">Computer Science Student · Princess Nourah bint Abdulrahman University</p>
+    <p class="type" aria-label="Tech I build with"><span class="pr">&gt;</span> <span data-k="bw">building with</span> <bdi><b id="tw">Python</b><i></i></bdi></p>
     <div class="acts"><a class="btn p" href="#work" data-k="vWork">View projects</a><a class="btn s" href="#contact" data-k="cMe">Get in touch</a></div>
   </div>
   <div class="code" aria-label="Profile summary">
@@ -218,7 +224,7 @@ exp:[['Public Relations & Quality Committee Member','Tuwaiq Club | PNU','Sep 202
 now:'current',
 gal:[['system-hierarchy.png','System hierarchy: screens for each role'],['uml-class-diagram.png','UML class diagram: an abstract User class with Admin, Patient and Doctor'],['database-schema.png','Database schema: five related tables'],['patient-dashboard','Patient dashboard'],['book-appointment','Booking an appointment'],['my-appointments','My appointments'],['visit-history','Visit history and doctor notes'],['doctor-dashboard','Doctor dashboard'],['manage-appointments','Doctor: managing appointment requests'],['add-visit-notes','Doctor: adding visit notes'],['admin-dashboard','Admin dashboard'],['manage-users','Admin: managing users'],['system-scheduling','Admin: system-wide scheduling']],
 cls:'Bayan',obj:'bayan',cm:'# a little about me',
-prof:[['role','"Computer Science Student"'],['university','("Princess Nourah bint "\n"Abdulrahman University")'],['based','"Riyadh, Saudi Arabia"'],['focus','["AI", "NLP", "UI/UX", "Testing"]'],['graduating','2027'],['status','"open to internships"',1]],
+prof:[['role','"Computer Science Student"'],['based','"Riyadh, Saudi Arabia"'],['focus','["AI", "NLP", "UI/UX", "Testing"]'],['graduating','2027'],['status','"open to internships"',1]],
 m:{about:'about',projects:'projects',experience:'experience',education:'education',contact:'contact'},
 certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['NLP Program','Tuwaiq Club · 2026'],['LLMs Program','Tuwaiq Club · 2026'],['Makers Bootcamp – Games','SUNA · 2026'],['Madarik Bootcamp','Alinma Bank · 2026'],['Cybersecurity Fundamentals','Misk Skills · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['AI in Community Service','MCIT · 2025'],['AI Principles (SAMAI)','SDAIA · 2025']],t:{}},
 ar:{skills:['Python','PyTorch','Hugging Face Transformers','scikit-learn','pandas','معالجة اللغات الطبيعية','معالجة اللغة العربية','النماذج اللغوية الكبيرة','Java','JavaFX','SQL','JUnit','اختبار البرمجيات','Agile / Scrum','تصميم UI/UX','Figma','Unity','شبكات الحاسب (TCP/IP)','الأمن السيبراني'],
@@ -235,10 +241,10 @@ exp:[['عضوة لجنة العلاقات العامة والجودة','نادي
 now:'حالياً',
 gal:[['system-hierarchy.png','هيكل النظام: الشاشات لكل نوع مستخدم'],['uml-class-diagram.png','مخطط الكلاسات UML: كلاس User مجرد يرث منه المدير والمريض والطبيب'],['database-schema.png','مخطط قاعدة البيانات: خمسة جداول مترابطة'],['patient-dashboard','لوحة المريض'],['book-appointment','حجز موعد'],['my-appointments','مواعيدي'],['visit-history','سجل الزيارات وملاحظات الطبيب'],['doctor-dashboard','لوحة الطبيب'],['manage-appointments','الطبيب: إدارة طلبات المواعيد'],['add-visit-notes','الطبيب: إضافة ملاحظات الزيارة'],['admin-dashboard','لوحة المدير'],['manage-users','المدير: إدارة المستخدمين'],['system-scheduling','المدير: جدولة النظام كاملاً']],
 cls:'بيان',obj:'بيان',cm:'# نبذة سريعة عني',
-prof:[['التخصص','"علوم الحاسب"'],['الجامعة','"جامعة الأميرة نورة بنت عبدالرحمن"'],['المدينة','"الرياض"'],['الاهتمامات','["AI", "NLP", "UI/UX", "اختبار"]'],['التخرج','2027'],['الحالة','"متاحة للتدريب"',1]],
+prof:[['التخصص','"علوم الحاسب"'],['المدينة','"الرياض"'],['الاهتمامات','["AI", "NLP", "UI/UX", "اختبار"]'],['التخرج','2027'],['الحالة','"متاحة للتدريب"',1]],
 m:{about:'نبذة',projects:'المشاريع',experience:'الخبرات',education:'التعليم',contact:'تواصل'},
 certs:[['Google UX Design','Google · 2026'],['McKinsey.org Forward Program','McKinsey · 2026'],['برنامج معالجة اللغات الطبيعية','نادي طويق · 2026'],['برنامج النماذج اللغوية الكبيرة','نادي طويق · 2026'],['معسكر صنّاع – صناعة الألعاب','صنّاع · 2026'],['معسكر مدارك','مصرف الإنماء · 2026'],['أساسيات الأمن السيبراني','مسك المهارات · 2026'],['CCNA: Intro to Networks','Cisco · 2025'],['الذكاء الاصطناعي في خدمة المجتمع','وزارة الاتصالات · 2025'],['مبادئ الذكاء الاصطناعي (سماي)','سدايا · 2025']],
-t:{vidS:'طريقة اللعب',vidL:'الفيديو ما اشتغل؟ افتحه في Google Drive ↗',galT:'نظام إدارة المستشفى',logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
+t:{bw:'أبني بـ',vidS:'طريقة اللعب',vidL:'الفيديو ما اشتغل؟ افتحه في Google Drive ↗',galT:'نظام إدارة المستشفى',logo:'بيان',file:'الملف_التعريفي.py',built:'صُنع بعناية · الرياض',nAbout:'نبذة',nWork:'المشاريع',nExp:'الخبرات',nContact:'تواصل',name:'بيان المخلفي',role:'طالبة علوم حاسب · جامعة الأميرة نورة بنت عبدالرحمن',
 vWork:'شاهد المشاريع',cMe:'تواصل معي',h2a:'نبذة عني',
 story:'طالبة علوم حاسب في السنة الأخيرة بجامعة الأميرة نورة بنت عبدالرحمن. بنيت مساعداً ذكياً يصحّح الإملاء العربي، ووكيلاً ذكياً يفحص جودة بيانات التسلسل الجيني، ولعبة مدينة ذكية بـ Unity، ونظاماً متكاملاً لإدارة المستشفى بـ Java. وخارج القاعة، أنا عضوة فاعلة في مجتمعات طلابية مثل نادي طويق ومجتمع مطوري قوقل، أساهم فيها بالفعاليات والشراكات والجودة.',
 tool:'المهارات التقنية',h2p:'مشاريع مختارة',h2e:'الخبرات',h2c:'التعليم والشهادات',deg:'بكالوريوس علوم الحاسب',uni:'جامعة الأميرة نورة بنت عبدالرحمن',grad:'التخرج المتوقع 2027',
@@ -265,6 +271,9 @@ function render(l){
 }
 let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
 render(lang);
+{const words=['Python','PyTorch','CAMeLBERT','Java','JavaFX','SQL','Unity','Figma'];const tw=$('#tw');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let wi=0,ci=words[0].length,del=true;
+ if(!still){const tick=()=>{const w=words[wi];if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci>=words[wi].length){del=true;tw.textContent=words[wi];return setTimeout(tick,1600)}}tw.textContent=words[wi].slice(0,Math.max(ci,0));setTimeout(tick,del?45:90)};setTimeout(tick,1600)}}
 const gal=$('#gal'),tr=$('#gtrack');
 const gi=()=>Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);
 const gcount=()=>{$('#gcount').textContent=(gi()+1)+' / '+tr.children.length};
